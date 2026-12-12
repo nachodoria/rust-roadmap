@@ -1,8 +1,15 @@
-# rust-roadmap
+<p align="center">
+  <img src="https://rustacean.net/assets/rustacean-flat-happy.png" width="180" alt="Ferris the crab">
+</p>
 
-My Rust learning notes and exercises, one lesson per folder.
+<h1 align="center">🦀 rust-roadmap</h1>
 
-## Structure
+<p align="center">
+  My Rust learning notes and exercises, following
+  <a href="https://doc.rust-lang.org/book/">The Rust Book</a> 📖
+</p>
+
+## 🗂️ Structure
 
 ```
 lessons/
@@ -11,4 +18,4 @@ lessons/
   ...
 ```
 
-Each `lessonN/` folder holds the notes and code for that topic.
+Each `lessonN/` folder holds the notes and code for that topic. ✅
