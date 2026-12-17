@@ -6,6 +6,7 @@ fn main() {
     mutable_references();
     dangling_references();
     test_slice();
+    string_slice();
 }
 
 // Ownership moves a String into a function.
@@ -45,7 +46,7 @@ fn calculate_length(text: String) -> (String, usize) {
     (text, length)
 }
 
-// Borrowing lets a function use a String without taking ownership. (Pointer)
+// Borrowing lets a function use a String without taking ownership. (a pointer)
 fn references_and_borrowing() {
     let text = String::from("hello");
     let len = calculate_length_ref(&text);
@@ -67,26 +68,28 @@ fn change(text: &mut String) {
     text.push_str(", world");
 }
 
-
-//Dangling references
-
+// Dangling references
 fn dangling_references() {
     let reference_to_nothing = dangle();
+    println!("{reference_to_nothing}");
 }
 
 fn dangle() -> String {
     let s = String::from("hello");
-    // &s if we return a reference to s, it will be dropped when the function ends, leaving a dangling reference.
-    s // solution
+    // Returning `&s` here would dangle: `s` drops when the function ends.
+    // Returning `s` instead moves ownership out, so nothing is dangling.
+    s
 }
 
-//The Slice Type
+// The Slice Type
 
 fn first_word(s: &String) -> usize {
     let bytes = s.as_bytes(); // Convert the string to an array of bytes.
 
-    for (i, &item) in bytes.iter().enumerate() {   // Iterate over the array of bytes with index and value.
-        if item == b' ' { // Check if the byte is a space.
+    for (i, &item) in bytes.iter().enumerate() {
+        // Iterate over the array of bytes with index and value.
+        if item == b' ' {
+            // Check if the byte is a space.
             return i;
         }
     }
@@ -99,8 +102,7 @@ fn test_slice() {
     let word = first_word(&s);
     println!("The first word is: {}", &s[0..word]);
 
-    //Other example
-
+    // Slices work on any sequence, not just strings.
     let a = [1, 2, 3, 4, 5];
     let slice = &a[0..2];
     println!("slice: {:?}", slice);
