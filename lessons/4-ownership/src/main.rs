@@ -9,10 +9,12 @@ fn main() {
     string_slice();
 }
 
-// Ownership moves a String into a function.
+// === 1. Scope and ownership ===
+// A value is dropped when its owner goes out of scope.
+// Passing a `String` into a function moves ownership into it.
 fn scope_and_ownership() {
     let text = String::from("hello");
-    takes_ownership(text);
+    takes_ownership(text); // `text` is no longer usable here
 
     let mut text = String::from("hello");
     text.push_str(", world!");
@@ -23,18 +25,20 @@ fn takes_ownership(some_string: String) {
     println!("{some_string}");
 }
 
-// Simple values are copied. Strings are moved.
+// === 2. Copy vs. move ===
+// Stack values (like `i32`) are copied; heap values (like `String`) are moved.
 fn copy_and_move() {
     let x = 5;
     let y = x;
     println!("x = {x}, y = {y}");
 
     let original = String::from("hello");
-    let moved = original;
+    let moved = original; // `original` is invalid from here on
     println!("moved = {moved}");
 }
 
-// A function can return ownership of a String.
+// === 3. Returning ownership ===
+// A function can hand ownership back by returning the value.
 fn return_ownership() {
     let text = String::from("hello");
     let (text, len) = calculate_length(text);
@@ -46,7 +50,8 @@ fn calculate_length(text: String) -> (String, usize) {
     (text, length)
 }
 
-// Borrowing lets a function use a String without taking ownership. (a pointer)
+// === 4. References and borrowing ===
+// `&` borrows a value without taking ownership.
 fn references_and_borrowing() {
     let text = String::from("hello");
     let len = calculate_length_ref(&text);
@@ -57,7 +62,8 @@ fn calculate_length_ref(text: &String) -> usize {
     text.len()
 }
 
-// A mutable reference lets a function change a String.
+// === 5. Mutable references ===
+// `&mut` lets a function modify a borrowed value (one at a time).
 fn mutable_references() {
     let mut text = String::from("hello");
     change(&mut text);
@@ -68,7 +74,8 @@ fn change(text: &mut String) {
     text.push_str(", world");
 }
 
-// Dangling references
+// === 6. Dangling references ===
+// Returning `&s` would point to freed memory (a compile error), so return `s`.
 fn dangling_references() {
     let reference_to_nothing = dangle();
     println!("{reference_to_nothing}");
@@ -76,20 +83,16 @@ fn dangling_references() {
 
 fn dangle() -> String {
     let s = String::from("hello");
-    // Returning `&s` here would dangle: `s` drops when the function ends.
-    // Returning `s` instead moves ownership out, so nothing is dangling.
     s
 }
 
-// The Slice Type
-
+// === 7. Slices ===
+// A slice borrows part of a collection without copying it.
 fn first_word(s: &String) -> usize {
-    let bytes = s.as_bytes(); // Convert the string to an array of bytes.
+    let bytes = s.as_bytes();
 
     for (i, &item) in bytes.iter().enumerate() {
-        // Iterate over the array of bytes with index and value.
         if item == b' ' {
-            // Check if the byte is a space.
             return i;
         }
     }
@@ -102,7 +105,6 @@ fn test_slice() {
     let word = first_word(&s);
     println!("The first word is: {}", &s[0..word]);
 
-    // Slices work on any sequence, not just strings.
     let a = [1, 2, 3, 4, 5];
     let slice = &a[0..2];
     println!("slice: {:?}", slice);

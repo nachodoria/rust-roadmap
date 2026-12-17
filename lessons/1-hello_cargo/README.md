@@ -2,11 +2,9 @@
 
 First steps with a Cargo-managed Rust project.
 
-## Concepts
+## Sections
 
-- `cargo new` / `cargo run` project layout
-- `fn main()` as the program entry point
-- `println!` macro
+1. **Entry point**: `fn main()` is where every binary starts; `println!` is a macro that prints a line.
 
 ## Run
 

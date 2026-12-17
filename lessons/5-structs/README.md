@@ -1,15 +1,12 @@
 # 5 - Structs
 
-Defining and using custom data types with structs and methods.
+Custom data types and their methods.
 
-## Concepts
+## Sections
 
-- Tuple structs (`Color`, `Point`) vs. classic named-field structs (`User`)
-- Field init shorthand in constructor functions
-- Struct update syntax (`..user1`) to copy remaining fields from another instance
-- `#[derive(Debug)]` and the `{:?}` formatter
-- Methods via `impl` blocks, including splitting methods across multiple `impl` blocks
-- Methods taking extra parameters (`can_hold(&self, other: &Rectangle)`)
+1. **Tuple structs**: unnamed fields accessed by position (`.0`, `.1`).
+2. **Named-field structs**: grouped, named data; field init shorthand and struct update syntax (`..user1`).
+3. **Methods**: `impl` attaches methods (`&self`) to a type, and can span several blocks; `#[derive(Debug)]` enables `{:?}`.
 
 ## Run
 

@@ -1,16 +1,16 @@
 # 3 - Syntax and Concepts
 
-Core language syntax: variables, data types, functions, and control flow.
+Variables, data types, functions, and control flow.
 
-## Concepts
+## Sections
 
-- Mutability (`mut`) vs. immutability
-- Shadowing with `let`, including scoped shadowing
-- Scalar types: integers, floats, booleans, characters
-- Compound types: tuples and arrays
-- Function definitions, parameters, and return values
-- `if` as an expression, `else if` chains
-- `loop` (with `break value`), `for`, and `while`
+1. **Mutability**: immutable by default; `mut` allows reassignment.
+2. **Shadowing**: re-declaring with `let` makes a new binding (can change type).
+3. **Numeric types and operations**: integer and float types, literals, arithmetic.
+4. **Other data types**: `bool`, `char`, tuples (mixed types), arrays (one type, fixed size).
+5. **Functions**: typed parameters, `->` return type, last expression as the return value.
+6. **if expressions**: the first true branch runs.
+7. **Loops**: `loop` (with `break value`), `for`, `while`.
 
 ## Run
 
